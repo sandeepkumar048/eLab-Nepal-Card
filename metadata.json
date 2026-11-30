@@ -1,0 +1,8 @@
+{
+  "name": "eLab Nepal Card",
+  "description": "Central dashboard to track, categorize, and organize all your social media, website, Google Maps, contact, and app links on one card.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
