@@ -2,10 +2,15 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import fs from 'fs';
 import path from 'path';
+import {fileURLToPath} from 'url';
 import {defineConfig} from 'vite';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
 
 export default defineConfig(() => {
   return {
+    // Relative base ensures assets resolve both on root domains and GitHub Pages subpaths (/repo-name/).
+    base: './',
     plugins: [
       react(),
       tailwindcss(),
@@ -24,6 +29,11 @@ export default defineConfig(() => {
           const distAssets = path.resolve(distDir, 'src/assets');
           if (fs.existsSync(distDir) && fs.existsSync(srcAssets)) {
             fs.cpSync(srcAssets, distAssets, {recursive: true, force: true});
+          }
+          // Strip unused chat upload artifacts from production bundles.
+          const unusedUploads = path.resolve(distDir, 'assets/aistudio');
+          if (fs.existsSync(unusedUploads)) {
+            fs.rmSync(unusedUploads, {recursive: true, force: true});
           }
         },
       },

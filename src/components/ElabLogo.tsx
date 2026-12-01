@@ -17,7 +17,7 @@ export function ElabLogo({ size = 'md', className = '' }: ElabLogoProps) {
 
   return (
     <img
-      src="/assets/elab-logo.png"
+      src={`${import.meta.env.BASE_URL}assets/elab-logo.png`}
       alt="eLab — Lab Service at Home"
       referrerPolicy="no-referrer"
       className={`block shrink-0 object-contain select-none pointer-events-none ${dimensions} ${className}`}
