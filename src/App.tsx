@@ -2,19 +2,15 @@ import { useEffect, useMemo, useState } from 'react';
 import {
   Check,
   Contact,
-  Download,
   ExternalLink,
-  FolderKanban,
   Globe,
   Mail,
   MapPin,
-  Pencil,
   Phone,
   Plus,
   Search,
   Send,
   Share2,
-  SlidersHorizontal,
   Star,
   X,
 } from 'lucide-react';
@@ -1060,77 +1056,6 @@ export default function App() {
             </div>
           </section>
         )}
-
-        {/* Quiet Single-Page Management Bar Below Card */}
-        <div className="mt-6 w-full flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[12.5px] text-[#4A5E78] px-1">
-          <div data-testid="showcase-stats" className="flex items-center gap-1.5">
-            <span className="font-mono tabular-nums font-semibold text-[#2E357D]">
-              {stats.activeLinks}
-            </span>
-            <span>active links</span>
-            <span aria-hidden="true">·</span>
-            <span className="font-mono tabular-nums font-semibold text-[#2E357D]">
-              {stats.totalClicks.toLocaleString()}
-            </span>
-            <span>clicks</span>
-          </div>
-
-          <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
-            <button
-              type="button"
-              onClick={() => handleOpenAddModal()}
-              className="inline-flex items-center gap-1 font-semibold text-[#2E357D] hover:text-[#162042] transition-colors whitespace-nowrap"
-            >
-              <Plus className="h-3.5 w-3.5" />
-              <span>Add Link</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setManageMode((prev) => !prev)}
-              aria-pressed={manageMode}
-              className={`inline-flex items-center gap-1.5 font-medium transition-colors whitespace-nowrap ${
-                manageMode
-                  ? 'text-[#2E357D] underline underline-offset-4 decoration-[#F7A61C] decoration-2'
-                  : 'text-[#334155] hover:text-[#2E357D]'
-              }`}
-            >
-              <SlidersHorizontal className="h-3.5 w-3.5" />
-              <span>{manageMode ? 'Done Managing' : 'Manage'}</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => {
-                setHeaderDraft(profile);
-                setManageMode(false);
-                setEditingHeader((prev) => !prev);
-              }}
-              className="inline-flex items-center gap-1.5 text-[#334155] hover:text-[#2E357D] transition-colors whitespace-nowrap"
-            >
-              <Pencil className="h-3.5 w-3.5" />
-              <span>Edit Profile</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setCategoryModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-[#334155] hover:text-[#2E357D] transition-colors whitespace-nowrap"
-            >
-              <FolderKanban className="h-3.5 w-3.5" />
-              <span>Categories</span>
-            </button>
-
-            <button
-              type="button"
-              onClick={() => setBackupModalOpen(true)}
-              className="inline-flex items-center gap-1.5 text-[#334155] hover:text-[#2E357D] transition-colors whitespace-nowrap"
-            >
-              <Download className="h-3.5 w-3.5" />
-              <span>Backup</span>
-            </button>
-          </div>
-        </div>
       </main>
 
       {/* Signature eLab Nepal Warm Golden-Amber Brand Contact Footer */}
