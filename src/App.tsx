@@ -896,47 +896,19 @@ export default function App() {
                 Give us your valuable rating....
               </p>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setReviewModalTab('write');
-                  setReviewModalOpen(true);
-                }}
+              <a
+                href={reviewsLink?.url || ELAB_GOOGLE_MAPS_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-testid="google-review-direct-link"
+                onClick={() => reviewsLink && handleTrackOpen(reviewsLink)}
                 className="mt-4 inline-flex items-center justify-center gap-2.5 px-7 py-3 rounded-full bg-white border-[1.75px] border-[#162042] text-[14.5px] font-semibold text-[#162042] hover:bg-[#2E357D] hover:text-white hover:border-[#2E357D] transition-colors whitespace-nowrap"
               >
                 <span className="font-display text-[17px] font-extrabold leading-none" aria-hidden="true">
                   G
                 </span>
                 <span>Review us on Google</span>
-              </button>
-
-              <div className="mt-3 flex items-center justify-center">
-                <button
-                  type="button"
-                  data-testid="view-reviews-trigger"
-                  onClick={() => {
-                    setReviewModalTab(reviews.length > 0 ? 'list' : 'write');
-                    setReviewModalOpen(true);
-                  }}
-                  className="inline-flex items-center gap-1.5 text-[12px] font-medium text-[#5B6F8A] hover:text-[#2E357D] transition-colors"
-                >
-                  {reviews.length > 0 ? (
-                    <>
-                      <span className="font-semibold text-[#162042] tabular-nums">
-                        {averageRating.toFixed(1)} ★
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span>
-                        {reviews.length} {reviews.length === 1 ? 'review' : 'reviews'}
-                      </span>
-                      <span aria-hidden="true">·</span>
-                      <span className="underline underline-offset-2">View</span>
-                    </>
-                  ) : (
-                    <span className="underline underline-offset-2">Be the first to review</span>
-                  )}
-                </button>
-              </div>
+              </a>
             </div>
 
             {/* 5. Vibrant Full-Color Rounded-Square Platform Icons Grid */}
